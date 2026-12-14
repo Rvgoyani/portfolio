@@ -1,0 +1,363 @@
+/* Radhika Goyani — portfolio */
+
+:root {
+  --bg: #f7f4ef;
+  --bg-elevated: #fffdf9;
+  --ink: #1c242e;
+  --ink-muted: #4a5568;
+  --accent: #b84a32;
+  --accent-soft: #e8d5cf;
+  --border: #e2ddd4;
+  --radius: 12px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --max: 42rem;
+  --max-wide: 52rem;
+  --space: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-soft), transparent);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.skip-link:focus {
+  left: var(--space);
+  z-index: 100;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 0.85rem var(--space);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-social {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.nav-social a {
+  color: var(--ink-muted);
+  display: flex;
+  padding: 0.35rem;
+  border-radius: 8px;
+}
+
+.nav-social a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+@media (min-width: 640px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
+main {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 0 var(--space) 4rem;
+}
+
+.hero {
+  padding: clamp(2.5rem, 8vw, 5rem) 0 3rem;
+  max-width: var(--max);
+}
+
+.hero-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.75rem;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 1.25rem;
+}
+
+.hero-meta {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.hero-meta li {
+  margin-bottom: 0.25rem;
+}
+
+.hero-meta li::before {
+  content: "— ";
+  color: var(--accent);
+}
+
+.hero-lead {
+  font-size: 1.2rem;
+  line-height: 1.55;
+  margin: 0 0 2rem;
+  max-width: 36rem;
+}
+
+.hero-lead em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #9a3d28;
+  color: #fff;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.section {
+  padding: 3rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  max-width: var(--max);
+}
+
+.section-intro {
+  color: var(--ink-muted);
+  margin: 0 0 2rem;
+  max-width: var(--max);
+}
+
+.prose p {
+  max-width: var(--max);
+  margin: 0 0 1.15rem;
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.25rem;
+  max-width: var(--max-wide);
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 0 0 0.35rem;
+}
+
+.card-context {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin: 0 0 1rem;
+}
+
+.card p {
+  margin: 0 0 0.85rem;
+  color: var(--ink-muted);
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.card-outcome {
+  color: var(--ink) !important;
+  font-size: 0.95rem;
+}
+
+.card-muted {
+  background: transparent;
+}
+
+.skills-grid {
+  display: grid;
+  gap: 1.25rem;
+  max-width: var(--max-wide);
+}
+
+@media (min-width: 640px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.skill-group {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+}
+
+.skill-group h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 0 0 0.65rem;
+}
+
+.skill-group ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.skill-group li {
+  margin-bottom: 0.35rem;
+}
+
+.contact-lead {
+  max-width: var(--max);
+  font-size: 1.1rem;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  font-size: 1.05rem;
+}
+
+.contact-list li {
+  margin-bottom: 0.65rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem var(--space);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
